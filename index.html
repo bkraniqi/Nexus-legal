@@ -487,7 +487,6 @@ var App = (function () {
   }
   function nameLoginUI() {
     var dev = ''; try { dev = localStorage.getItem('nx_dev') || ''; } catch (x) {}
-    if (!dev) return;
     api('auth.names', { device: dev }).then(function (d) {
       var na = $('#nameArea'), pa = $('#pwArea'); if (!na || !d || !d.enabled || !d.users.length) return;
       var last = ''; try { last = localStorage.getItem('nx_name') || ''; } catch (x) {}
